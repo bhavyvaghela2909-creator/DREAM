@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@500;700&display=swap');
+
+*{margin:0;box-sizing:border-box}
+body{
+  background:#050505;min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:12px;
+  font-family:'Noto Sans Gujarati',sans-serif;
+}
+.phone{
+  position:relative;width:360px;height:640px;background:#000;overflow:hidden;
+  border-radius:18px;box-shadow:0 0 40px rgba(130,0,0,.4);
+}
+.view{position:absolute;inset:0;transition:filter .6s}
+.view.dark{filter:brightness(.55) contrast(1.15) saturate(.8)}
+
+.scene{position:absolute;inset:0;opacity:0;transition:opacity .6s;overflow:hidden;background:#000}
+.scene.on{opacity:1}
+.cam{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  transform-origin:center;
+}
+.ph{
+  display:flex;align-items:center;justify-content:center;text-align:center;padding:40px;
+  background:linear-gradient(160deg,#101a2b,#3a1018);color:#9ab;font:13px monospace;
+}
+.scene.on .cam{animation:var(--cam) var(--dur) linear forwards}
+
+@keyframes zoomIn {from{transform:scale(1)}   to{transform:scale(1.25)}}
+@keyframes zoomOut{from{transform:scale(1.3)} to{transform:scale(1)}}
+@keyframes panL   {from{transform:scale(1.2) translateX(5%)}  to{transform:scale(1.2) translateX(-5%)}}
+@keyframes panR   {from{transform:scale(1.2) translateX(-5%)} to{transform:scale(1.2) translateX(5%)}}
+@keyframes rise   {from{transform:scale(1.2) translateY(5%)}  to{transform:scale(1.2) translateY(-5%)}}
+
+.phone.paused *{animation-play-state:paused!important}
+
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+
+.vig{
+  position:absolute;inset:0;pointer-events:none;z-index:3;
+  background:
+    linear-gradient(transparent 50%,rgba(0,0,0,.9)),
+    radial-gradient(circle,transparent 55%,rgba(0,0,0,.6));
+}
+.blood{
+  position:absolute;inset:0;pointer-events:none;z-index:3;opacity:0;
+  background:radial-gradient(circle,transparent 45%,rgba(170,0,0,.8));
+}
+.blood.beat{animation:beat .9s infinite}
+@keyframes beat{0%,100%{opacity:.1}15%{opacity:.75}30%{opacity:.15}45%{opacity:.6}}
+
+.flash{
+  position:absolute;inset:0;background:#dfe8ff;opacity:0;pointer-events:none;
+  z-index:9;mix-blend-mode:screen;
+}
+.flash.hit{animation:flash .6s ease-out}
+@keyframes flash{0%{opacity:.95}10%{opacity:.1}20%{opacity:.8}45%{opacity:0}100%{opacity:0}}
+
+.phone.shake{animation:shake .4s linear}
+@keyframes shake{
+  0%,100%{transform:translate(0)}20%{transform:translate(-7px,3px)}
+  40%{transform:translate(6px,-4px)}60%{transform:translate(-4px,-3px)}80%{transform:translate(4px,4px)}
+}
+.view.glitch{animation:glitch .5s steps(2) 3}
+@keyframes glitch{
+  0%{transform:translate(0);filter:none}
+  20%{transform:translate(-8px,2px);filter:hue-rotate(90deg) saturate(3)}
+  40%{transform:translate(8px,-2px);filter:hue-rotate(-90deg) contrast(1.5)}
+  60%{transform:translate(-4px,0);filter:invert(.25)}
+  100%{transform:none;filter:none}
+}
+
+.sub{
+  position:absolute;left:0;right:0;bottom:46px;padding:0 20px;z-index:6;
+  text-align:center;color:#fff;font-size:18px;line-height:1.55;font-weight:700;
+  text-shadow:0 2px 8px #000,0 0 3px #000;
+}
+.ts{
+  position:absolute;top:22px;right:18px;z-index:6;color:#ff4b4b;
+  font:bold 16px monospace;text-shadow:0 0 8px #f00;
+}
+.chap{
+  position:absolute;top:38%;left:0;width:100%;z-index:8;text-align:center;
+  color:#fff;font-size:26px;font-weight:700;letter-spacing:3px;opacity:0;
+  text-shadow:0 0 18px #f22;padding:0 10px;
+}
+.chap.show{animation:chap 3.2s ease}
+@keyframes chap{0%{opacity:0;transform:scale(1.15)}15%,80%{opacity:1;transform:scale(1)}100%{opacity:0}}
+
+.bar{position:absolute;bottom:0;left:0;width:100%;height:4px;background:#222;z-index:10}
+.bar i{display:block;height:100%;width:0;background:#e33}
+
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+button{padding:8px 16px;border:0;border-radius:8px;background:#e33;color:#fff;font-weight:bold;cursor:pointer;font-family:inherit}
+
+/* મેનુ / રીકેપ / એન્ડ કાર્ડ */
+.card{
+  position:absolute;inset:0;z-index:20;background:rgba(0,0,0,.94);
+  display:none;flex-direction:column;align-items:center;justify-content:center;
+  gap:12px;padding:28px;text-align:center;color:#fff;
+}
+.card.show{display:flex}
+.card h1{font-size:44px;letter-spacing:8px;text-shadow:0 0 20px #e22}
+.card h2{font-size:22px}
+.card small{color:#e66;letter-spacing:2px}
+.card p{font-size:16px;line-height:1.6;color:#ddd}
+.card button{width:100%}
+@media(max-width:400px){.phone{width:100vw;height:100vh;border-radius:0}}
