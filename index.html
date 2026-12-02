@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DREAM</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="phone" id="phone">
+  <div class="view" id="view"></div>
+  <canvas id="fx" width="360" height="640"></canvas>
+  <div class="blood" id="blood"></div>
+  <div class="vig"></div>
+  <div class="ts" id="ts"></div>
+  <div class="chap" id="chap"></div>
+  <div class="sub" id="sub"></div>
+  <div class="flash" id="flash"></div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="card show" id="card"></div>
+</div>
+<div class="ctrl">
+  <button id="prev">⏮</button>
+  <button id="pp">⏸</button>
+  <button id="next">⏭</button>
+  <button id="vo">🔇 અવાજ</button>
+  <button id="mn">☰ મેનુ</button>
+</div>
+
+<script src="data/characters.js"></script>
+<script src="data/ep01.js"></script>
+<!-- નવો episode આવે ત્યારે અહીં એક લાઇન ઉમેરો: <script src="data/ep02.js"></script> -->
+<script src="player.js"></script>
+</body>
+</html>
